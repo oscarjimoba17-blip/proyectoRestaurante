@@ -1,0 +1,25 @@
+POS RESTAURANTE - CREAR EL INSTALADOR
+
+1. Instala Inno Setup 7 desde https://jrsoftware.org/isinfo.php.
+2. Abre PowerShell y ejecuta:
+   cd "C:\Users\oscar\OneDrive\Documents\proyectorestaurante"
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\build_installer.ps1
+3. El instalador se crea en installer-output\POSRestaurante-Setup.exe.
+
+El instalador actualiza el programa y conserva los datos existentes: ventas, cierres, comandas, papelera, cuentas, mesas/barras, menú y usuarios. No reemplaza ni limpia el archivo de datos. En una computadora sin datos previos, el POS crea un estado inicial vacío al abrirse.
+
+Cierra el POS antes de instalar la actualización. Como precaución, puedes hacer una copia del archivo de datos antes de actualizar.
+
+Los datos se guardan en:
+%APPDATA%\POSRestaurante\restaurant_state.json
+El archivo se cifra con Windows DPAPI para la cuenta de Windows que ejecuta el POS.
+Al desinstalar la aplicación, el archivo de datos se conserva.
+
+Al abrir POS Restaurante, se inicia el servidor y se abre el navegador en esta PC.
+Déjala encendida para que tablets y cocina se conecten. En la misma red pueden
+probar http://pos-restaurante.local:8000 o la dirección IP local de esta PC.
+El servidor se detiene al cerrar su ventana de consola.
+
+La regla de Firewall de Windows para TCP 8000 debe estar permitida en la red
+privada si otros dispositivos no pueden conectarse.

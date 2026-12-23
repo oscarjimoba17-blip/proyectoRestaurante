@@ -695,10 +695,23 @@ function aplicarEstadoServidorPendiente(){
   estadoServidorPendiente=null;
   if(Number(estado.revision)>revisionServidor)aplicarEstadoServidor(estado,true);
 }
+function datosVistaSincronizada(){
+  const vista=vistaActual||{};
+  if(vista.tipo==="mesa")return JSON.stringify(data.mesas?.[vista.num]||null);
+  if(vista.tipo==="barra")return JSON.stringify(data.barra?.[vista.num]||null);
+  if(vista.tipo==="cuenta"){
+    const esBarraVista=Boolean(vista.esBarra);
+    const clave=claveEnvioCocina(esBarraVista,vista.num,vista.cliente);
+    const cuenta=esBarraVista?data.barra?.[vista.num]?.cuenta:data.mesas?.[vista.num]?.cuentas?.[vista.cliente];
+    return JSON.stringify([cuenta||null,data.notasCuentas?.[clave]||{},data.cocinaEnviado?.[clave]||{}]);
+  }
+  return null;
+}
 function aplicarEstadoServidor(estado,notificarNuevas=false){
   if(!estado || !estado.data)return;
   revisionServidor=Number(estado.revision)||0;
   if(estadoServidorPendiente&&Number(estadoServidorPendiente.revision)<=revisionServidor)estadoServidorPendiente=null;
+  const vistaAntes=datosVistaSincronizada();
   const idsComandasActuales=new Set(comandasCocina.map(c=>String(c.id)));
   const nuevasComandas=notificarNuevas?(estado.comandasCocina||[]).filter(c=>!idsComandasActuales.has(String(c.id))):[];
   data=estado.data;
@@ -719,6 +732,7 @@ restaurarMenuCompartido();
   for(let i=1;i<=9;i++)if(!data.mesas[i]&&!data.espaciosEliminados.mesa.includes(String(i)))data.mesas[i]={cuentas:{}};
   for(let i=1;i<=19;i++)if(!data.barra[i]&&!data.espaciosEliminados.barra.includes(String(i)))data.barra[i]={nombre:null,cuenta:{}};
   localStorage.setItem(KEY,JSON.stringify({data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor}));
+  if(vistaAntes!==null&&vistaAntes===datosVistaSincronizada())return;
   switch(vistaActual.tipo){
     case "cocina": renderCocina(); return;
     case "mesa": openMesa(vistaActual.num); return;

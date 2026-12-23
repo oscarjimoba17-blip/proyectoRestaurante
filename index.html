@@ -578,6 +578,7 @@ let resolutoresGuardadoServidor = [];
 let guardadoServidorEnCurso = false;
 let cierreCuentaEnProceso = false;
 let revisionServidor = 0;
+let estadoServidorConfirmado = null;
 let estadoServidorPendiente = null;
 
 function loadData(){
@@ -645,10 +646,31 @@ function saveData(){
   return promesa;
 }
 
-function combinarEstadoConcurrente(local,remoto){
- const combinar=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b)){if([...a,...b].every(x=>x&&typeof x==="object"&&!Array.isArray(x)&&x.id!=null)){const m=new Map(b.map(x=>[String(x.id),x]));a.forEach(x=>{if(!m.has(String(x.id)))m.set(String(x.id),x);});return [...m.values()];}return a;}if(a&&b&&typeof a==="object"&&typeof b==="object"){const r={...b};Object.keys(a).forEach(k=>r[k]=k in b?combinar(a[k],b[k]):a[k]);return r;}return a;};
- return {data:combinar(local.data,remoto.data),papelera:combinar(local.papelera,remoto.papelera||[]),comandasCocina:combinar(local.comandasCocina,remoto.comandasCocina||[]),ventas:combinar(local.ventas,remoto.ventas||[]),cierresCaja:combinar(local.cierresCaja,remoto.cierresCaja||{}),usuariosCaja:combinar(local.usuariosCaja,remoto.usuariosCaja||[]),revision:Number(remoto.revision)||0};
-}async function enviarGuardadoServidor(){
+function copiarEstado(estado){return estado===undefined?undefined:JSON.parse(JSON.stringify(estado));}
+function combinarEstadoConcurrente(base,local,remoto){
+  const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const esObjeto=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  const claveLista=lista=>Array.isArray(lista)&&lista.length>0&&lista.every(x=>esObjeto(x)&&(x.id!=null||x.ventaId!=null));
+  const combinar=(b,l,r)=>{
+    if(igual(l,b))return copiarEstado(r);
+    if(igual(r,b))return copiarEstado(l);
+    if([b,l,r].every(x=>Array.isArray(x))&&[b,l,r].filter(x=>x.length).every(claveLista)&&[b,l,r].some(x=>x.length)){
+      const campo=[...(b||[]),...l,...r].some(x=>x.id!=null)?"id":"ventaId";
+      const bm=new Map((b||[]).map(x=>[String(x[campo]),x])),lm=new Map(l.map(x=>[String(x[campo]),x])),rm=new Map(r.map(x=>[String(x[campo]),x]));
+      const salida=[];for(const k of new Set([...bm.keys(),...lm.keys(),...rm.keys()])){const v=combinar(bm.get(k),lm.get(k),rm.get(k));if(v!==undefined)salida.push(v);}return salida;
+    }
+    if(esObjeto(l)&&esObjeto(r)&&(esObjeto(b)||b===undefined)){
+      const salida={};for(const k of new Set([...Object.keys(b||{}),...Object.keys(l),...Object.keys(r)])){
+        const v=combinar(b?.[k],l[k],r[k]);if(v!==undefined)salida[k]=v;
+      }return salida;
+    }
+    if(l===undefined)return undefined;
+    if(r===undefined)return igual(l,b)?undefined:copiarEstado(l);
+    return copiarEstado(l);
+  };
+  return {data:combinar(base?.data,local.data,remoto.data),papelera:combinar(base?.papelera,local.papelera,remoto.papelera||[]),comandasCocina:combinar(base?.comandasCocina,local.comandasCocina,remoto.comandasCocina||[]),ventas:combinar(base?.ventas,local.ventas,remoto.ventas||[]),cierresCaja:combinar(base?.cierresCaja,local.cierresCaja,remoto.cierresCaja||{}),usuariosCaja:combinar(base?.usuariosCaja,local.usuariosCaja,remoto.usuariosCaja||[]),revision:Number(remoto.revision)||0};
+}
+async function enviarGuardadoServidor(){
   temporizadorGuardadoServidor=null;
   if(guardadoServidorEnCurso){
     temporizadorGuardadoServidor=setTimeout(enviarGuardadoServidor,150);
@@ -657,7 +679,7 @@ function combinarEstadoConcurrente(local,remoto){
   if(!resolutoresGuardadoServidor.length)return;
   guardadoServidorEnCurso=true;
   const resolutores=resolutoresGuardadoServidor.splice(0);
-  const estado={data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor};
+  const estado=copiarEstado({data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor});
   let resultado=false;
   try{
     const response=await fetch("/api/state",{
@@ -666,16 +688,17 @@ function combinarEstadoConcurrente(local,remoto){
       body:JSON.stringify(estado)
     });
     if(response.status===409){
-      const actual=await response.json();const combinado=combinarEstadoConcurrente(estado,actual);revisionServidor=Number(actual.revision)||0;
+      const actual=await response.json();const combinado=combinarEstadoConcurrente(estadoServidorConfirmado||actual,estado,actual);revisionServidor=Number(actual.revision)||0;
       data=combinado.data;papelera=combinado.papelera;comandasCocina=combinado.comandasCocina;ventas=combinado.ventas;cierresCaja=combinado.cierresCaja;usuariosCaja=combinado.usuariosCaja;
       localStorage.setItem(KEY,JSON.stringify({...combinado,revision:revisionServidor}));
       const reintento=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(combinado)});
       if(!reintento.ok)throw new Error(`HTTP ${reintento.status} al reintentar el guardado`);
-      await reintento.json();revisionServidor++;estadoConexion("online","En vivo");resultado=true;return;
+      await reintento.json();revisionServidor++;combinado.revision=revisionServidor;estadoServidorConfirmado=copiarEstado(combinado);estadoConexion("online","En vivo");resultado=true;return;
     }
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const confirmacion=await response.json();
     revisionServidor=Number(confirmacion.revision)||revisionServidor+1;
+    estado.revision=revisionServidor;estadoServidorConfirmado=copiarEstado(estado);
     estadoConexion("online","En vivo");
     resultado=true;
   }catch(error){
@@ -711,6 +734,7 @@ function aplicarEstadoServidor(estado,notificarNuevas=false){
   if(!estado || !estado.data)return;
   revisionServidor=Number(estado.revision)||0;
   if(estadoServidorPendiente&&Number(estadoServidorPendiente.revision)<=revisionServidor)estadoServidorPendiente=null;
+  estadoServidorConfirmado=copiarEstado({data:estado.data,papelera:estado.papelera||[],comandasCocina:estado.comandasCocina||[],ventas:estado.ventas||[],cierresCaja:estado.cierresCaja||{},usuariosCaja:estado.usuariosCaja||[],revision:Number(estado.revision)||0});
   const vistaAntes=datosVistaSincronizada();
   const idsComandasActuales=new Set(comandasCocina.map(c=>String(c.id)));
   const nuevasComandas=notificarNuevas?(estado.comandasCocina||[]).filter(c=>!idsComandasActuales.has(String(c.id))):[];
@@ -816,6 +840,7 @@ function conectarServidor(){
   socket.onmessage=async evento=>{
     const estado=JSON.parse(evento.data);
     if(!servidorListo){
+      estadoServidorConfirmado=copiarEstado({data:estado.data,papelera:estado.papelera||[],comandasCocina:estado.comandasCocina||[],ventas:estado.ventas||[],cierresCaja:estado.cierresCaja||{},usuariosCaja:estado.usuariosCaja||[],revision:Number(estado.revision)||0});
       const hayEstadoEnServidor=Object.keys(estado.data?.mesas||{}).length>0 ||
         Object.keys(estado.data?.barra||{}).some(i=>estado.data.barra[i]?.nombre) ||
         (estado.data?.espaciosEliminados?.mesa||[]).length>0 || (estado.data?.espaciosEliminados?.barra||[]).length>0 ||
@@ -825,7 +850,7 @@ function conectarServidor(){
       if(hayEstadoEnServidor)aplicarEstadoServidor(estado);
       else {
         const response=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor})});
-        if(response.ok){const confirmacion=await response.json();revisionServidor=Number(confirmacion.revision)||revisionServidor+1;}
+        if(response.ok){const confirmacion=await response.json();revisionServidor=Number(confirmacion.revision)||revisionServidor+1;estadoServidorConfirmado=copiarEstado({data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor});}
       }
       estadoConexion("online","● En vivo");
       return;
@@ -837,7 +862,7 @@ function conectarServidor(){
     }
     const estadoLocal={data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja};
     const estadoRemoto={data:estado.data,papelera:estado.papelera||[],comandasCocina:estado.comandasCocina||[],ventas:estado.ventas||[],cierresCaja:estado.cierresCaja||{},usuariosCaja:estado.usuariosCaja||[]};
-    if(JSON.stringify(estadoRemoto)===JSON.stringify(estadoLocal)){revisionServidor=Number(estado.revision)||revisionServidor;return;}
+    if(JSON.stringify(estadoRemoto)===JSON.stringify(estadoLocal)){revisionServidor=Number(estado.revision)||revisionServidor;estadoServidorConfirmado=copiarEstado({...estadoRemoto,revision:revisionServidor});return;}
     aplicarEstadoServidor(estado,true);
     estadoConexion("online","● En vivo");
   };

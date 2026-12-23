@@ -463,8 +463,8 @@ input,select{border:1px solid #8da6bc;border-radius:10px}
 .invoiceCodeSearch{margin-bottom:12px;padding:10px;background:#10263b;border:1px solid #355573;border-radius:10px}.invoiceCodeSearch label{display:block;margin-bottom:5px;font-size:13px;font-weight:800}.invoiceCodeSearchRow{display:flex;gap:7px}.invoiceCodeSearchRow input{flex:1;min-width:0;margin:0}.invoiceCodeSearchRow button{width:auto;margin:0;white-space:nowrap}.invoiceCodeResult{display:block;min-height:16px;margin-top:5px;color:#8de9ae;font-size:12px}
 .invoiceCodeChoices{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.invoiceCodeChoices button{border:1px solid #3a6b92;border-radius:8px;background:#17334b;color:#fff;padding:7px 10px;font-weight:800;cursor:pointer}
 .invoiceOtherProduct{margin-top:10px;padding:12px;border:1px solid #355573;border-radius:10px;background:#10263b}.invoiceOtherProduct h3{margin:0 0 8px;font-size:15px}.invoiceOtherProduct p{margin:0 0 9px;color:#b9cde0;font-size:12px}.invoiceOtherProductRow{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:8px;align-items:end}.invoiceOtherProductRow label{display:block;color:#b9cde0;font-size:12px;font-weight:800}.invoiceOtherProductRow input{box-sizing:border-box;width:100%;min-width:0;margin:5px 0 0;background:#f4f7fb;color:#101820}.invoiceOtherProductRow .btn{width:auto;margin:0;white-space:nowrap}@media(max-width:560px){.invoiceOtherProductRow{grid-template-columns:1fr 1fr}.invoiceOtherProductRow button{grid-column:1/-1;width:100%}}
-.invoiceSide{display:grid;align-content:start;gap:12px}.invoiceSideCard h3{margin:0 0 10px}.invoiceSideCard select,.invoiceSideCard input{width:100%;margin:0;background:#f4f7fb;color:#101820}.invoiceChange{padding-top:8px;color:#8de9ae;font-weight:800}.invoiceActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoiceActions .btn{margin:0}.invoiceActions .invoiceCharge{grid-column:1/-1;background:linear-gradient(180deg,#10b847,#07842e)}
-.invoiceActions .invoiceDeleteAccount{background:#a62626}
+.invoiceSide{display:grid;align-content:start;gap:12px}.invoiceSideCard{padding:17px;background:linear-gradient(145deg,#10263b,#0b1c2d);border-color:#3c607e;box-shadow:0 8px 22px #0002}.invoiceSideCard h3{margin:0 0 12px;font-size:16px;letter-spacing:.2px}.invoiceSideCard select,.invoiceSideCard input{box-sizing:border-box;width:100%;min-height:48px;margin:0;padding:11px 42px 11px 14px;border:1px solid #54748f;border-radius:11px;background-color:#f7faff;color:#122235;font:inherit;font-size:15px;font-weight:700;box-shadow:0 2px 5px #0002;transition:border-color .18s,box-shadow .18s,background-color .18s}.invoiceSideCard select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23334e68' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}.invoiceSideCard select:hover,.invoiceSideCard input:hover{border-color:#168bff;background-color:#fff}.invoiceSideCard select:focus-visible,.invoiceSideCard input:focus-visible{outline:0;border-color:#168bff;box-shadow:0 0 0 4px #168bff38}.invoiceChange{padding-top:8px;color:#8de9ae;font-weight:800}.invoiceActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.invoiceActions .btn{margin:0}.invoiceActions .invoiceCharge{grid-column:1/-1;background:linear-gradient(180deg,#10b847,#07842e)}
+.invoiceActions .invoiceDeleteAccount{grid-column:1/-1;background:#a62626}
 .invoiceActions .invoicePendingPrint{grid-column:1/-1;background:#168bff}
 @media(max-width:720px){.invoiceBody{grid-template-columns:1fr;padding:12px}.invoiceHead{padding:12px}.invoiceInfo{grid-template-columns:1fr 1fr}.invoiceTable th,.invoiceTable td{padding:8px 5px;font-size:13px}}
 .accountScreen{display:grid;gap:12px;max-width:1500px;margin:0 auto;padding:4px}
@@ -485,8 +485,10 @@ input,select{border:1px solid #8da6bc;border-radius:10px}
 .accountBasket h3{margin:0 0 8px;font-size:18px}.accountBasket .accountProducts{margin:0;padding:0;max-height:65vh;overflow:auto}.accountBasket .accountProductRow{background:#1b2026}
 @media(max-width:900px){.accountWorkspace{grid-template-columns:minmax(0,1fr) minmax(310px,.85fr)}}
 @media(max-width:720px){.accountWorkspace{grid-template-columns:1fr}.accountBasket{position:static}.accountBasket .accountProducts{max-height:45vh}}
+.barAssignPage{width:min(820px,100%);margin:20px auto 0}.barAssignBack{display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:0 0 14px;padding:9px 13px;border:1px solid #31516c;border-radius:10px;background:#0d2032;color:#d9eaff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}.barAssignBack:hover{background:#15334c;border-color:#4b83aa}.barAssignBack svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.barAssignCard{overflow:hidden;padding:clamp(18px,4vw,30px);border:1px solid #31516c;border-radius:20px;background:radial-gradient(ellipse at 96% 0,#153956 0,transparent 42%),linear-gradient(145deg,#10243a,#081522);box-shadow:0 20px 55px #0006}.barAssignHead{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:17px}.barAssignIcon{display:grid;place-items:center;width:64px;height:64px;border:1px solid #3974a0;border-radius:18px;background:linear-gradient(145deg,#168bff,#0753bf);color:#fff;box-shadow:0 8px 20px #0077ff30}.barAssignIcon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.barAssignEyebrow{display:block;margin-bottom:5px;color:#73c5ff;font-size:11px;font-weight:950;letter-spacing:.13em}.barAssignHead h2{margin:0;color:#f4f8ff;font-size:clamp(21px,3vw,27px);text-align:left}.barAssignHead p{margin:7px 0 0;color:#a9bfd2;font-size:14px;line-height:1.5}.barAssignSpaceBadge{display:grid;gap:2px;justify-items:center;min-width:76px;padding:10px 13px;border:1px solid #2e627e;border-radius:13px;background:#0a2c3a;color:#8de8d3;font-size:10px;font-weight:900;letter-spacing:.1em}.barAssignSpaceBadge strong{color:#fff;font-size:24px;letter-spacing:0;line-height:1.15}.barAssignDivider{height:1px;margin:23px 0;background:linear-gradient(90deg,#345a76,transparent)}.barAssignForm{display:grid;gap:10px}.barAssignForm label{color:#d9e8f6;font-size:13px;font-weight:850}.barAssignForm input{width:100%;min-height:54px;margin:0;padding:13px 15px;border:1px solid #426682;border-radius:11px;background:#f7fbff;color:#142333;font:inherit;font-size:16px;box-shadow:0 2px 7px #0002}.barAssignForm input:focus{outline:0;border-color:#168bff;box-shadow:0 0 0 4px #168bff30}.barAssignHint{display:flex;align-items:flex-start;gap:8px;margin:0;color:#9fb6ca;font-size:12px;line-height:1.5}.barAssignHint svg{flex:none;width:15px;height:15px;margin-top:1px;fill:none;stroke:#68baff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.barAssignSubmit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;margin:8px 0 0;background:linear-gradient(180deg,#168bff,#0863d8);box-shadow:0 6px 16px #006eff35}.barAssignSubmit svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.barAssignFoot{margin:13px 4px 0;color:#718ba2;text-align:center;font-size:12px}
 @media(max-width:700px){.accountCustomerHead h2{font-size:20px}.accountTotal strong{font-size:25px}.topActions{left:10px;right:10px;top:10px;padding:7px;gap:6px;overflow-x:auto}.topActions::before{font-size:14px;padding:0 4px}.topActions button{padding:9px 10px;font-size:12px}.syncBadge{display:none}.main{padding:78px 12px 35px}.trashBtn{top:auto;right:12px;bottom:68px}.homeBrand{padding:12px}}
 @media(max-width:560px){.mesaAccountActions{grid-template-columns:1fr}.mesaAccountManage{justify-content:stretch}.mesaAccountManage .btn{flex:1}.mesaOverviewActions{width:100%;flex-direction:column}.mesaOverviewActions .btn{width:100%}}
+@media(max-width:520px){.barAssignPage{margin-top:8px}.barAssignCard{padding:19px 16px;border-radius:16px}.barAssignHead{grid-template-columns:52px minmax(0,1fr);gap:12px}.barAssignIcon{width:52px;height:52px;border-radius:15px}.barAssignIcon svg{width:27px;height:27px}.barAssignSpaceBadge{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:7px;min-width:0;padding:8px 12px}.barAssignSpaceBadge strong{font-size:18px}.barAssignDivider{margin:17px 0}.barAssignHead p{font-size:13px}}
 
 
 </style>
@@ -643,7 +645,10 @@ function saveData(){
   return promesa;
 }
 
-async function enviarGuardadoServidor(){
+function combinarEstadoConcurrente(local,remoto){
+ const combinar=(a,b)=>{if(Array.isArray(a)&&Array.isArray(b)){if([...a,...b].every(x=>x&&typeof x==="object"&&!Array.isArray(x)&&x.id!=null)){const m=new Map(b.map(x=>[String(x.id),x]));a.forEach(x=>{if(!m.has(String(x.id)))m.set(String(x.id),x);});return [...m.values()];}return a;}if(a&&b&&typeof a==="object"&&typeof b==="object"){const r={...b};Object.keys(a).forEach(k=>r[k]=k in b?combinar(a[k],b[k]):a[k]);return r;}return a;};
+ return {data:combinar(local.data,remoto.data),papelera:combinar(local.papelera,remoto.papelera||[]),comandasCocina:combinar(local.comandasCocina,remoto.comandasCocina||[]),ventas:combinar(local.ventas,remoto.ventas||[]),cierresCaja:combinar(local.cierresCaja,remoto.cierresCaja||{}),usuariosCaja:combinar(local.usuariosCaja,remoto.usuariosCaja||[]),revision:Number(remoto.revision)||0};
+}async function enviarGuardadoServidor(){
   temporizadorGuardadoServidor=null;
   if(guardadoServidorEnCurso){
     temporizadorGuardadoServidor=setTimeout(enviarGuardadoServidor,150);
@@ -661,11 +666,12 @@ async function enviarGuardadoServidor(){
       body:JSON.stringify(estado)
     });
     if(response.status===409){
-      const actual=await response.json();
-      revisionServidor=Number(actual.revision)||0;
-      aplicarEstadoServidor(actual);
-      estadoConexion("offline","Datos actualizados; repite la acción");
-      return;
+      const actual=await response.json();const combinado=combinarEstadoConcurrente(estado,actual);revisionServidor=Number(actual.revision)||0;
+      data=combinado.data;papelera=combinado.papelera;comandasCocina=combinado.comandasCocina;ventas=combinado.ventas;cierresCaja=combinado.cierresCaja;usuariosCaja=combinado.usuariosCaja;
+      localStorage.setItem(KEY,JSON.stringify({...combinado,revision:revisionServidor}));
+      const reintento=await fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(combinado)});
+      if(!reintento.ok)throw new Error(`HTTP ${reintento.status} al reintentar el guardado`);
+      await reintento.json();revisionServidor++;estadoConexion("online","En vivo");resultado=true;return;
     }
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const confirmacion=await response.json();
@@ -724,7 +730,27 @@ restaurarMenuCompartido();
       return;
     }
     case "papelera": abrirPapelera(); return;
-    case "caja": abrirCaja(); return;
+    case "caja": {
+      const pagoAbierto=pagoCuentaPendiente?{...pagoCuentaPendiente}:null;
+      const popupAbierto=Boolean(document.getElementById("popupFacturaCaja"));
+      const metodoPago=document.getElementById("metodoFacturaCaja")?.value||"Efectivo";
+      const montoRecibido=document.getElementById("montoRecibidoFacturaCaja")?.value;
+      abrirCaja(vistaActual.seccion||seccionCajaActiva);
+      if(popupAbierto&&pagoAbierto&&cajaUsuarioActual){
+        const cuentaActual=pagoAbierto.esBarra
+          ?data.barra[pagoAbierto.num]?.cuenta
+          :data.mesas[pagoAbierto.num]?.cuentas?.[pagoAbierto.cliente];
+        if(cuentaActual&&Object.keys(cuentaActual).length){
+          mostrarFacturaCaja(String(pagoAbierto.num),encodeURIComponent(pagoAbierto.cliente).replace(/'/g,"%27"),pagoAbierto.esBarra);
+          const selector=document.getElementById("metodoFacturaCaja");
+          const recibido=document.getElementById("montoRecibidoFacturaCaja");
+          if(selector)selector.value=metodoPago;
+          if(recibido&&metodoPago==="Efectivo"&&montoRecibido!==undefined)recibido.value=montoRecibido;
+          actualizarPagoFacturaCaja();
+        }else pagoCuentaPendiente=null;
+      }else if(popupAbierto)pagoCuentaPendiente=null;
+      return;
+    }
     case "menu": renderMenuEditor(vistaActual.categoria); return;
     case "papeleraDetalle": {
       const i=papelera.findIndex(x=>x.nombre===vistaActual.nombre&&x.hora===vistaActual.hora&&x.tipo===vistaActual.tipoItem);
@@ -949,7 +975,7 @@ function guardarEnviosEnPapelera(esBarra,num,cliente){
   return enviados;
 }
 
-function enviarCocina(){
+async function enviarCocina(){
   const cuenta=getCuenta();
   const bocas=Object.keys(cuenta).filter(esProductoCocina);
   if(!bocas.length){alert("No hay productos de cocina para enviar.");return;}
@@ -981,8 +1007,9 @@ function enviarCocina(){
     items:itemsNuevos
   });
   nuevos.forEach(producto=>enviados[producto]=Number(cuenta[producto]));
-  saveData();
-  alert("Comanda enviada a cocina.");
+  const sincronizada=await saveData();
+  if(servidorListo&&sincronizada===false){alert("No se pudo confirmar el envío al servidor. Revisa la conexión antes de volver a enviar.");return;}
+  alert("Comanda enviada y guardada.");
 }
 
 function crearComandaPendienteCocina(esBarra,num,cliente,cuenta){
@@ -2004,18 +2031,19 @@ function openMesa(num){
   app.innerHTML=html;
 }
 
-function enviarCuentaMesaACocina(clienteCodificado){
+async function enviarCuentaMesaACocina(clienteCodificado){
   const cliente=decodeURIComponent(clienteCodificado||"");
   const cuenta=data.mesas[numActual]?.cuentas?.[cliente];
   if(!cuenta){alert("No se encontró esta cuenta.");return;}
   const resultado=crearComandaPendienteCocina(false,numActual,cliente,cuenta);
   if(!resultado.tieneProductos){alert("Esta cuenta no tiene productos de cocina.");return;}
   if(!resultado.cantidad){alert("No hay productos nuevos para enviar. Lo enviado anteriormente se omitió.");return;}
-  saveData();
+  const sincronizada=await saveData();
+  if(servidorListo&&sincronizada===false){alert("No se confirmó el envío al servidor. Revisa la conexión.");return;}
   alert(`Se enviaron ${resultado.cantidad} producto(s) de ${cliente} a cocina.`);
   openMesa(numActual);
 }
-function enviarTodasCuentasPendientesMesa(){
+async function enviarTodasCuentasPendientesMesa(){
   const mesa=data.mesas[numActual];if(!mesa)return;
   let totalUnidades=0,cuentasEnviadas=0;
   Object.entries(mesa.cuentas||{}).forEach(([cliente,cuenta])=>{
@@ -2023,7 +2051,8 @@ function enviarTodasCuentasPendientesMesa(){
     if(resultado.cantidad){cuentasEnviadas++;totalUnidades+=resultado.cantidad;}
   });
   if(!totalUnidades){alert("No hay pedidos pendientes para enviar a cocina.");return;}
-  saveData();
+  const sincronizada=await saveData();
+  if(servidorListo&&sincronizada===false){alert("No se confirmó el envío al servidor. Revisa la conexión.");return;}
   alert(`Se enviaron ${totalUnidades} unidad(es) pendiente(s) de ${cuentasEnviadas} cuenta(s) a cocina.`);
   openMesa(numActual);
 }
@@ -2170,19 +2199,25 @@ function openBarra(num){
 
   if(!b.nombre){
 
-    app.innerHTML=`
-
-    <div class="backBtn"
-    onclick="inicio()">⬅</div>
-
-    <input id="nb" placeholder="Nombre">
-
-    <button class="btn"
-    onclick="setBarra(${num})">
-    Asignar
-    </button>
-
-    `;
+    app.innerHTML=`<section class="barAssignPage" aria-labelledby="barAssignTitle">
+      <button class="barAssignBack" type="button" onclick="inicio()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h12"/></svg>Volver a los espacios</button>
+      <div class="barAssignCard">
+        <header class="barAssignHead">
+          <span class="barAssignIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16l-6 8v6l-4 2v-8L4 4Z"/><path d="M8 8h8"/></svg></span>
+          <div><span class="barAssignEyebrow">NUEVA CUENTA DE BARRA</span><h2 id="barAssignTitle">Asignar persona</h2><p>Escribe un nombre para identificar este espacio y asociar aquí su cuenta.</p></div>
+          <span class="barAssignSpaceBadge">BARRA<strong>${escaparHTML(num)}</strong></span>
+        </header>
+        <div class="barAssignDivider"></div>
+        <div class="barAssignForm">
+          <label for="nb">Nombre de la persona o cuenta</label>
+          <input id="nb" maxlength="60" autocomplete="off" placeholder="Ej. María o Cuenta 1" aria-describedby="barAssignHint" onkeydown="if(event.key==='Enter'){event.preventDefault();setBarra(${num})}if(event.key==='Escape')inicio()">
+          <p class="barAssignHint" id="barAssignHint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>El nombre aparecerá en el espacio de barra mientras la cuenta esté activa.</p>
+          <button class="btn barAssignSubmit" type="button" onclick="setBarra(${num})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Asignar a Barra ${escaparHTML(num)}</button>
+        </div>
+      </div>
+      <p class="barAssignFoot">Puedes cambiar el nombre más adelante desde la cuenta de barra.</p>
+    </section>`;
+    document.getElementById("nb")?.focus();
 
     return;
 
@@ -2920,8 +2955,8 @@ function mostrarFacturaCaja(numero,clienteCodificado,barra){
   const agregarOtroProducto=`<div class="invoiceOtherProduct"><h3>Agregar otro producto</h3><p>Para un artículo fuera del menú, escribe su nombre y define el precio.</p><div class="invoiceOtherProductRow"><label for="otroProductoFacturaCaja">Nombre<input id="otroProductoFacturaCaja" maxlength="60" placeholder="Ej. Cargo adicional" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOtroProductoFacturaCaja()}"></label><label for="precioOtroProductoFacturaCaja">Precio<input id="precioOtroProductoFacturaCaja" type="number" min="0" step="0.01" placeholder="0.00" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarOtroProductoFacturaCaja()}"></label><button class="btn" onclick="agregarOtroProductoFacturaCaja()">＋ Agregar</button></div></div>`;
   const ahora=new Date();
   const fechaHora=ahora.toLocaleString("es-GT",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Guatemala"});
-  const accionesAdminFactura=esAdminCajaActual()?'<button class="btn invoiceDeleteAccount" onclick="eliminarCuentaDesdeFacturaCaja()">Eliminar cuenta</button><button class="btn invoicePendingPrint" onclick="imprimirCuentaPendienteCaja()">Imprimir precuenta y retirar orden</button>':'';
-  app.insertAdjacentHTML("beforeend",`<div class="invoiceBackdrop" id="popupFacturaCaja" role="dialog" aria-modal="true" aria-labelledby="tituloFacturaCaja"><section class="invoicePanel"><header class="invoiceHead"><div class="invoiceTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M9 3v7M12 3v7M9 10v11M17 3c-2 2-3 5-3 8h3v10M17 3v8"/></svg><span id="tituloFacturaCaja">Facturación y pagos</span></div><div style="display:flex;align-items:center;gap:12px"><span class="invoiceHeadMeta">${escaparHTML(fechaHora)}</span><button class="btn" style="width:auto;margin:0;background:#bd1e32" onclick="cerrarFacturaCaja()">← Volver</button></div></header><div class="invoiceBody"><div><div class="invoiceInfo"><div><span class="invoiceLabel">Cliente</span><div class="invoiceValue">${escaparHTML(clienteActual||"Cuenta")}</div></div><div><span class="invoiceLabel">Mesa o barra</span><div class="invoiceValue">${escaparHTML(origen)}</div></div></div><div class="invoiceItems">${agregarProducto}${agregarOtroProducto}<table class="invoiceTable"><thead><tr><th>Cant.</th><th>Producto</th><th>Precio</th><th>Total</th></tr></thead><tbody>${productos}</tbody></table></div></div><aside class="invoiceSide"><div class="invoiceTotal">Total a pagar<strong>${formatoDinero(total)}</strong></div><div class="invoiceSideCard"><h3>Tipo de pago</h3><select id="metodoFacturaCaja" onchange="actualizarPagoFacturaCaja()"><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Transferencia">Transferencia / SINPE</option></select><div style="margin-top:14px"><label class="invoiceLabel" for="montoRecibidoFacturaCaja">Pago recibido</label><input id="montoRecibidoFacturaCaja" type="number" min="0" step="0.01" value="${total}" oninput="actualizarVueltoFacturaCaja()"><div id="vueltoFacturaCaja" class="invoiceChange">Vuelto: ${formatoDinero(0)}</div></div></div><div class="invoiceActions"><button class="btn" style="background:#354e67" onclick="cerrarFacturaCaja()">Dejar pendiente</button><button class="btn" onclick="document.getElementById('metodoFacturaCaja').focus()">Cambiar pago</button><button class="btn" onclick="imprimirTicketCuentaCaja()">▣ Imprimir ticket</button>${accionesAdminFactura}<button class="btn invoiceCharge" onclick="confirmarFacturacionCaja()">Imprimir y cobrar</button></div></aside></div></section></div>`);
+  const accionesAdminFactura=esAdminCajaActual()?'<button class="btn invoiceDeleteAccount" onclick="eliminarCuentaDesdeFacturaCaja()">Eliminar cuenta</button>':'';
+  app.insertAdjacentHTML("beforeend",`<div class="invoiceBackdrop" id="popupFacturaCaja" role="dialog" aria-modal="true" aria-labelledby="tituloFacturaCaja"><section class="invoicePanel"><header class="invoiceHead"><div class="invoiceTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7M9 3v7M12 3v7M9 10v11M17 3c-2 2-3 5-3 8h3v10M17 3v8"/></svg><span id="tituloFacturaCaja">Facturación y pagos</span></div><div style="display:flex;align-items:center;gap:12px"><span class="invoiceHeadMeta">${escaparHTML(fechaHora)}</span><button class="btn" style="width:auto;margin:0;background:#bd1e32" onclick="cerrarFacturaCaja()">← Volver</button></div></header><div class="invoiceBody"><div><div class="invoiceInfo"><div><span class="invoiceLabel">Cliente</span><div class="invoiceValue">${escaparHTML(clienteActual||"Cuenta")}</div></div><div><span class="invoiceLabel">Mesa o barra</span><div class="invoiceValue">${escaparHTML(origen)}</div></div></div><div class="invoiceItems">${agregarProducto}${agregarOtroProducto}<table class="invoiceTable"><thead><tr><th>Cant.</th><th>Producto</th><th>Precio</th><th>Total</th></tr></thead><tbody>${productos}</tbody></table></div></div><aside class="invoiceSide"><div class="invoiceTotal">Total a pagar<strong>${formatoDinero(total)}</strong></div><div class="invoiceSideCard"><h3>Tipo de pago</h3><select id="metodoFacturaCaja" onchange="actualizarPagoFacturaCaja()"><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Transferencia">Transferencia / SINPE</option></select><div style="margin-top:14px"><label class="invoiceLabel" for="montoRecibidoFacturaCaja">Pago recibido</label><input id="montoRecibidoFacturaCaja" type="number" min="0" step="0.01" value="${total}" oninput="actualizarVueltoFacturaCaja()"><div id="vueltoFacturaCaja" class="invoiceChange">Vuelto: ${formatoDinero(0)}</div></div></div><div class="invoiceActions"><button class="btn" style="background:#354e67" onclick="cerrarFacturaCaja()">Dejar pendiente</button><button class="btn" onclick="document.getElementById('metodoFacturaCaja').focus()">Cambiar pago</button><button class="btn invoicePendingPrint" onclick="imprimirCuentaPendienteCaja()">▣ Imprimir precuenta</button>${accionesAdminFactura}<button class="btn invoiceCharge" onclick="confirmarFacturacionCaja()">Imprimir y cobrar</button></div></aside></div></section></div>`);
 }
 function cerrarFacturaCaja(){
   pagoCuentaPendiente=null;

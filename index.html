@@ -664,8 +664,9 @@ function combinarEstadoConcurrente(base,local,remoto){
         const v=combinar(b?.[k],l[k],r[k]);if(v!==undefined)salida[k]=v;
       }return salida;
     }
-    if(l===undefined)return undefined;
-    if(r===undefined)return igual(l,b)?undefined:copiarEstado(l);
+    if(b!==undefined&&(l===undefined||r===undefined))return undefined;
+    if(l===undefined)return copiarEstado(r);
+    if(r===undefined)return copiarEstado(l);
     return copiarEstado(l);
   };
   return {data:combinar(base?.data,local.data,remoto.data),papelera:combinar(base?.papelera,local.papelera,remoto.papelera||[]),comandasCocina:combinar(base?.comandasCocina,local.comandasCocina,remoto.comandasCocina||[]),ventas:combinar(base?.ventas,local.ventas,remoto.ventas||[]),cierresCaja:combinar(base?.cierresCaja,local.cierresCaja,remoto.cierresCaja||{}),usuariosCaja:combinar(base?.usuariosCaja,local.usuariosCaja,remoto.usuariosCaja||[]),revision:Number(remoto.revision)||0};

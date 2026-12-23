@@ -733,6 +733,7 @@ restaurarMenuCompartido();
   for(let i=1;i<=19;i++)if(!data.barra[i]&&!data.espaciosEliminados.barra.includes(String(i)))data.barra[i]={nombre:null,cuenta:{}};
   localStorage.setItem(KEY,JSON.stringify({data,papelera,comandasCocina,ventas,cierresCaja,usuariosCaja,revision:revisionServidor}));
   if(vistaAntes!==null&&vistaAntes===datosVistaSincronizada())return;
+  if(vistaActual.tipo==="cuenta"&&document.activeElement?.id==="codigoOrden")return;
   switch(vistaActual.tipo){
     case "cocina": renderCocina(); return;
     case "mesa": openMesa(vistaActual.num); return;

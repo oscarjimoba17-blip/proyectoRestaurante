@@ -429,11 +429,11 @@ input,select{border:1px solid #8da6bc;border-radius:10px}
 .ticket.preparing{border-top-color:#168bff}.ticket.ready{border-top-color:#00c853}
 .kitchenTrashIntro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:16px 18px;border:1px solid #31516f;border-radius:14px;background:linear-gradient(135deg,#112b43,#0b1d2e);color:#d9e9f7}
 .kitchenTrashIntro p{margin:4px 0 0;color:#a9bfd2;font-size:14px}
-.kitchenTrashActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kitchenTrashActions{display:grid;grid-template-columns:minmax(190px,1fr) auto auto;align-items:center;gap:9px;min-width:0}.kitchenTrashActions>span{color:#d9e9f7;font-weight:800;white-space:nowrap}.kitchenTrashActions button{min-height:42px;padding:10px 15px;border:1px solid #ff6677;border-radius:9px;background:linear-gradient(180deg,#df2945,#ad1830);color:#fff;font:inherit;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px #0004}.kitchenTrashActions button:hover:not(:disabled){filter:brightness(1.12)}.kitchenTrashActions button:disabled{border-color:#46586a;background:#283b4d;color:#a9bfd2;cursor:not-allowed;box-shadow:none}
 .kitchenTrashSelect{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 10px;border:1px solid #456783;border-radius:9px;color:#e9f4fc;font-weight:700}
 .kitchenTrashSelect input{width:20px;height:20px;accent-color:#168bff}
 .ticket.trashTicket{border-top-color:#687f94}
-@media(max-width:600px){.kitchenTrashIntro{align-items:stretch;flex-direction:column}.kitchenTrashActions{display:grid;grid-template-columns:1fr 1fr}.kitchenTrashActions button{padding:12px 8px}}
+@media(max-width:600px){.kitchenTrashIntro{align-items:stretch;flex-direction:column}.kitchenTrashActions{grid-template-columns:repeat(2,minmax(0,1fr))}.kitchenTrashActions>span{grid-column:1/-1}.kitchenTrashActions button{min-width:0;padding:11px 8px;white-space:normal}}
 .menuEditor{max-width:1180px}
 .menuCategoryManager{margin:18px 0 20px;padding:16px;border:1px solid #294560;border-radius:14px;background:linear-gradient(145deg,#10243a,#0b1929)}
 .menuCategoryManager h3{margin:0 0 5px}.menuCategoryManager>p{margin:0 0 14px;color:#b9cde0;font-size:13px}
@@ -475,6 +475,7 @@ input,select{border:1px solid #8da6bc;border-radius:10px}
 .mesaOverviewHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}.mesaOverviewHead h2{margin:0}.mesaOverviewHead p{margin:5px 0;color:#a9bfd2}.mesaOverviewActions{display:flex;gap:8px;flex-wrap:wrap}.mesaOverviewActions .btn{width:auto;margin:0}.mesaOverviewAdd{background:linear-gradient(180deg,#168bff,#075bd4)}.mesaSendAll{background:linear-gradient(180deg,#10b847,#07842e)}.mesaSendAll:disabled{background:#263b50;color:#a9bfd2;cursor:default;opacity:.8}.mesaAccountGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}.mesaAccountCard{min-width:0;padding:15px;background:linear-gradient(150deg,#10243a,#0a1928);border:1px solid #31516c;border-radius:15px;box-shadow:0 8px 22px #0003}.mesaAccountCard>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mesaAccountCard>header h3{margin:0;font-size:19px;overflow-wrap:anywhere}.mesaAccountCard>header p{margin:5px 0 0;color:#a9bfd2;font-size:13px}.mesaAccountCard>header>strong{flex:none;color:#61d7ff;font-size:18px}.mesaAccountKitchenState{margin:12px 0;padding:7px 10px;border-radius:8px;background:#103922;color:#8ef0ae;font-size:12px;font-weight:800}.mesaAccountKitchenState.hasPending{background:#493613;color:#ffd66b}.mesaAccountProducts{display:grid;gap:0;max-height:220px;overflow-y:auto;overscroll-behavior:contain;margin:0 0 12px;padding:0;list-style:none}.mesaAccountProducts li{display:flex;justify-content:space-between;gap:10px;padding:7px 4px;border-bottom:1px solid #294560}.mesaAccountProducts li span{overflow-wrap:anywhere}.mesaAccountProducts li b{flex:none;color:#b9ddff}.mesaAccountProducts .mesaAccountEmpty{justify-content:center;color:#9eb4c8;font-size:13px}.mesaAccountActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mesaAccountActions .btn,.mesaAccountManage .btn{min-width:0;margin:0;padding:10px 8px;font-size:13px}.mesaAccountOpen{background:linear-gradient(180deg,#168bff,#075bd4)}.mesaAccountSend{background:linear-gradient(180deg,#10b847,#07842e)}.mesaAccountManage{display:flex;justify-content:flex-end;gap:8px;margin-top:9px}.mesaAccountManage .btn{width:auto}.mesaNoAccounts{text-align:center;color:#a9bfd2}
 .accountBack{width:100%;border:1px solid #3999f4;border-radius:12px;padding:12px;background:linear-gradient(180deg,#168bff,#075bd4);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
 .accountCustomerHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:linear-gradient(145deg,#10243a,#0b1929);border:1px solid #294560;border-radius:13px}
+.moveAccountDialog{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:#000a}.moveAccountCard{width:min(440px,100%);padding:20px;border:1px solid #31516c;border-radius:16px;background:#10243a;box-shadow:0 18px 50px #0008}.moveAccountCard h3{margin:0 0 7px}.moveAccountCard p{margin:0 0 15px;color:#a9bfd2}.moveAccountCard label{display:block;margin-bottom:6px;font-weight:800}.moveAccountCard select{width:100%;min-height:46px;padding:10px;border-radius:9px;background:#f7fbff;color:#142333;font:inherit}.moveAccountActions{display:flex;gap:9px;margin-top:14px}.moveAccountActions .btn{margin:0}.mesaAccountManage{flex-wrap:wrap}.mesaAccountManage .btn{flex:1}
 .accountCustomerHead h2{margin:3px 0;font-size:24px}.accountCustomerHead small,.accountOverline{color:#a8bdd1;font-weight:700}.accountEditName{width:auto;margin:0;white-space:nowrap}
 .accountActions{display:flex;justify-content:flex-start;gap:9px;flex-wrap:wrap}.accountActions .btn{margin:0;min-height:52px}.accountActions .kitchenAction{width:min(360px,100%);background:linear-gradient(180deg,#10b847,#07842e)}
 .accountTotal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;color:#a9c0d5;font-weight:800}.accountTotal strong{color:#61d7ff;font-size:30px}
@@ -2044,6 +2045,48 @@ function inicio(){
 
 
 
+function abrirMoverCuenta(tipoOrigen,numeroOrigen,nombreCodificado){
+  const nombre=decodeURIComponent(nombreCodificado||""),esBarraOrigen=tipoOrigen==="barra",numero=String(numeroOrigen),destinos=[];
+  Object.keys(data.mesas||{}).sort((a,b)=>Number(a)-Number(b)).forEach(id=>{
+    if(tipoOrigen==="mesa"&&id===numero)return;
+    destinos.push({valor:`mesa|${id}`,etiqueta:`Mesa ${id}`});
+  });
+  Object.keys(data.barra||{}).sort((a,b)=>Number(a)-Number(b)).forEach(id=>{
+    if(esBarraOrigen&&id===numero)return;
+    const barra=data.barra[id];if(barra?.nombre||Object.keys(barra?.cuenta||{}).length)return;
+    destinos.push({valor:`barra|${id}`,etiqueta:`Barra ${id}`});
+  });
+  if(!destinos.length){alert("No hay otro espacio disponible para trasladar esta cuenta.");return;}
+  document.getElementById("popupMoverCuenta")?.remove();
+  const opciones=destinos.map(d=>`<option value="${d.valor}">${d.etiqueta}</option>`).join("");
+  app.insertAdjacentHTML("beforeend",`<div class="moveAccountDialog" id="popupMoverCuenta" role="dialog" aria-modal="true" aria-labelledby="tituloMoverCuenta" onclick="if(event.target===this)this.remove()"><section class="moveAccountCard"><h3 id="tituloMoverCuenta">Mover cuenta de ${escaparHTML(nombre)}</h3><p>Elige el nuevo espacio. Los productos y el estado de cocina se trasladan con la cuenta.</p><label for="destinoMoverCuenta">Nuevo espacio</label><select id="destinoMoverCuenta">${opciones}</select><div class="moveAccountActions"><button class="btn" onclick="confirmarMoverCuenta('${tipoOrigen}','${numero}','${encodeURIComponent(nombre).replace(/'/g,"%27")}')">Mover cuenta</button><button class="btn" style="background:#344e67" onclick="document.getElementById('popupMoverCuenta').remove()">Cancelar</button></div></section></div>`);
+}
+
+function confirmarMoverCuenta(tipoOrigen,numeroOrigen,nombreCodificado){
+  const nombre=decodeURIComponent(nombreCodificado||""),esBarraOrigen=tipoOrigen==="barra",origen=String(numeroOrigen);
+  const seleccion=document.getElementById("destinoMoverCuenta")?.value||"",[tipoDestino,numeroDestino]=seleccion.split("|");
+  if(!["mesa","barra"].includes(tipoDestino)||!numeroDestino)return;
+  const cuentaOrigen=esBarraOrigen?data.barra?.[origen]?.cuenta:data.mesas?.[origen]?.cuentas?.[nombre];
+  if(!cuentaOrigen){alert("La cuenta ya no está disponible. Actualiza la pantalla e inténtalo de nuevo.");document.getElementById("popupMoverCuenta")?.remove();return;}
+  const esBarraDestino=tipoDestino==="barra",destino=String(numeroDestino);
+  if(esBarraDestino){const barra=data.barra?.[destino];if(!barra||barra.nombre||Object.keys(barra.cuenta||{}).length){alert("Ese espacio de barra ya está ocupado.");return;}}
+  else if(!data.mesas?.[destino]){alert("Esa mesa ya no está disponible.");return;}
+  let nombreDestino=nombre;
+  if(!esBarraDestino){const cuentasDestino=data.mesas[destino].cuentas||{};if(cuentasDestino[nombreDestino]){let sufijo=2;while(cuentasDestino[`${nombre} (${sufijo})`])sufijo++;nombreDestino=`${nombre} (${sufijo})`;}}
+  const claveOrigen=claveEnvioCocina(esBarraOrigen,origen,nombre),claveDestino=claveEnvioCocina(esBarraDestino,destino,nombreDestino);
+  const origenTexto=esBarraOrigen?`Barra ${origen}`:`Mesa ${origen}`,destinoTexto=esBarraDestino?`Barra ${destino}`:`Mesa ${destino}`;
+  data.cocinaEnviado=data.cocinaEnviado||{};
+  const enviados=data.cocinaEnviado[claveOrigen]||enviosHistoricosCocina(esBarraOrigen,origen,nombre,cuentaOrigen);
+  const notas=data.notasCuentas?.[claveOrigen],fecha=obtenerFechaCreacionCuenta(esBarraOrigen,origen,nombre);
+  if(esBarraDestino)data.barra[destino]={nombre,cuenta:{...cuentaOrigen}};else data.mesas[destino].cuentas[nombreDestino]={...cuentaOrigen};
+  if(esBarraOrigen)data.barra[origen]={nombre:null,cuenta:{}};else delete data.mesas[origen].cuentas[nombre];
+  (comandasCocina||[]).forEach(comanda=>{if(comanda.origen===origenTexto&&comanda.cliente===nombre&&normalizarEstado(comanda.estado)!=="entregado"){comanda.origen=destinoTexto;comanda.cliente=nombreDestino;}});
+  data.cocinaEnviado[claveDestino]=enviados;delete data.cocinaEnviado[claveOrigen];
+  data.notasCuentas=data.notasCuentas||{};if(notas)data.notasCuentas[claveDestino]=notas;delete data.notasCuentas[claveOrigen];
+  data.fechasCreacionCuentas=data.fechasCreacionCuentas||{};if(fecha)data.fechasCreacionCuentas[claveDestino]=fecha;delete data.fechasCreacionCuentas[claveOrigen];
+  saveData();document.getElementById("popupMoverCuenta")?.remove();inicio();
+}
+
 // ================= MESAS =================
 
 function openMesa(num){
@@ -2065,7 +2108,7 @@ function openMesa(num){
       const pendientes=contarPendientesCocina(false,num,cliente,cuenta);
       const codigoCliente=encodeURIComponent(cliente).replace(/'/g,"%27");
       const vistaProductos=productos.map(([producto,cantidad])=>`<li><span>${escaparHTML(producto)}</span><b>× ${Number(cantidad)}</b></li>`).join("");
-      html+=`<article class="mesaAccountCard"><header><div><h3>${escaparHTML(cliente)}</h3><p>${productos.length} producto(s) · ${unidades} unidad(es)</p></div><strong>${formatoDinero(totalCuenta(cuenta))}</strong></header><div class="mesaAccountKitchenState ${pendientes?"hasPending":""}">${pendientes?`${pendientes} unidad(es) pendiente(s) de enviar a cocina`:"Cocina al día"}</div><ul class="mesaAccountProducts">${vistaProductos||'<li class="mesaAccountEmpty">Aún no se han agregado productos.</li>'}</ul><div class="mesaAccountActions"><button class="btn mesaAccountOpen" onclick="openCuenta(decodeURIComponent('${codigoCliente}'),${num})">Abrir cuenta</button><button class="btn mesaAccountSend" onclick="enviarCuentaMesaACocina('${codigoCliente}')">Enviar pendientes a cocina</button></div><div class="mesaAccountManage"><button class="btn editBtn" aria-label="Editar nombre" onclick="editarNombreMesa(decodeURIComponent('${codigoCliente}'),${num})">Editar nombre</button><button class="btn deleteBtn" aria-label="Eliminar cuenta" onclick="deleteMesa(decodeURIComponent('${codigoCliente}'),${num})">Eliminar</button></div></article>`;
+      html+=`<article class="mesaAccountCard"><header><div><h3>${escaparHTML(cliente)}</h3><p>${productos.length} producto(s) · ${unidades} unidad(es)</p></div><strong>${formatoDinero(totalCuenta(cuenta))}</strong></header><div class="mesaAccountKitchenState ${pendientes?"hasPending":""}">${pendientes?`${pendientes} unidad(es) pendiente(s) de enviar a cocina`:"Cocina al día"}</div><ul class="mesaAccountProducts">${vistaProductos||'<li class="mesaAccountEmpty">Aún no se han agregado productos.</li>'}</ul><div class="mesaAccountActions"><button class="btn mesaAccountOpen" onclick="openCuenta(decodeURIComponent('${codigoCliente}'),${num})">Abrir cuenta</button><button class="btn mesaAccountSend" onclick="enviarCuentaMesaACocina('${codigoCliente}')">Enviar pendientes a cocina</button></div><div class="mesaAccountManage"><button class="btn" style="background:#1377bd" onclick="abrirMoverCuenta('mesa','${num}','${codigoCliente}')">Cambiar de mesa o barra</button><button class="btn editBtn" aria-label="Editar nombre" onclick="editarNombreMesa(decodeURIComponent('${codigoCliente}'),${num})">Editar nombre</button><button class="btn deleteBtn" aria-label="Eliminar cuenta" onclick="deleteMesa(decodeURIComponent('${codigoCliente}'),${num})">Eliminar</button></div></article>`;
     });
     html+='</div>';
   }else html+='<div class="cuenta mesaNoAccounts">Todavía no hay cuentas en esta mesa. Agrega una para empezar.</div>';
@@ -2523,6 +2566,7 @@ function renderCuenta(cuenta,nombre){
       <div class="accountCustomerHead"><div><span class="accountOverline">Cliente</span><h2>${escaparHTML(nombre||"Cuenta")}</h2><small>${esBarra?`Barra ${numActual}`:`Mesa ${numActual}`}</small></div><button class="btn editBtn accountEditName" onclick="${esBarra ? 'editarNombreBarra()' : `editarNombreCuentaActual('${nombre.replace(/'/g,"\\'")}')`}">✎ Editar nombre</button></div>
     </header>
     <div class="accountActions">
+      <button class="btn" style="background:#1377bd" onclick="abrirMoverCuenta('${esBarra?'barra':'mesa'}','${numActual}','${encodeURIComponent(nombre).replace(/'/g,"%27")}')">Mover cuenta a...</button>
       <button class="btn kitchenAction" onclick="enviarCocina()">⌕ Enviar a cocina</button>
     </div>
     <div class="accountTotal"><span>Total de la cuenta</span><strong>${formatoDinero(total)}</strong></div>
